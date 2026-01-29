@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KING_BARBER - صالون حلاقة للرجال</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* التنسيقات العامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #D4AF37;
+            --secondary-color: #1a1a1a;
+            --light-color: #f8f9fa;
+            --dark-color: #222;
+            --gray-color: #6c757d;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            position: relative;
+            margin-bottom: 50px;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background-color: var(--primary-color);
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: var(--gray-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #b8941f;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* رأس الصفحة */
+        header {
+            background-color: var(--secondary-color);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--light-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-right: 25px;
+        }
+        
+        nav ul li:last-child {
+            margin-right: 0;
+        }
+        
+        nav ul li a {
+            color: var(--light-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .menu-toggle {
+            display: none;
+            color: var(--light-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* قسم البطل */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--light-color);
+            padding: 180px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            color: var(--light-color);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            color: #ddd;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* معرض تسريحات الشعر */
+        .gallery {
+            background-color: var(--light-color);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .gallery-item {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .gallery-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .gallery-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover .gallery-img img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-info {
+            padding: 20px;
+        }
+        
+        .gallery-info h3 {
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+        
+        /* قسم المقالات */
+        .articles {
+            background-color: white;
+        }
+        
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .article-card {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .article-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .article-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .article-content {
+            padding: 25px;
+        }
+        
+        .article-content h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray-color);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        /* قسم تعليم الحلاقة */
+        .education {
+            background-color: var(--light-color);
+        }
+        
+        .education-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .education-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .education-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .education-text {
+            flex: 1;
+        }
+        
+        .education-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .edu-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .edu-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .edu-icon {
+            background-color: var(--primary-color);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+        }
+        
+        /* قسم الحلاقين */
+        .barbers {
+            background-color: white;
+        }
+        
+        .barbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .barber-card {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .barber-img {
+            height: 300px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .barber-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .barber-card:hover .barber-img img {
+            transform: scale(1.05);
+        }
+        
+        .barber-info h3 {
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+        
+        .barber-specialty {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        /* قسم الحلاق المتنقل */
+        .mobile-barber {
+            background: linear-gradient(rgba(26, 26, 26, 0.9), rgba(26, 26, 26, 0.9)), url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2081&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--light-color);
+            text-align: center;
+        }
+        
+        .mobile-barber h2 {
+            color: var(--light-color);
+        }
+        
+        .mobile-barber h2:after {
+            background-color: var(--primary-color);
+        }
+        
+        .mobile-barber p {
+            color: #ddd;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .mobile-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .feature {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--light-color);
+            padding: 70px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--light-color);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 992px) {
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .education-content {
+                flex-direction: column;
+            }
+            
+            .education-img, .education-text {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background-color: var(--secondary-color);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                transition: right 0.3s;
+            }
+            
+            nav ul.active {
+                right: 0;
+            }
+            
+            nav ul li {
+                margin: 0 0 25px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">KING<span>_BARBER</span></a>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#gallery">تسريحات الشعر</a></li>
+                    <li><a href="#articles">المقالات</a></li>
+                    <li><a href="#education">تعلم الحلاقة</a></li>
+                    <li><a href="#barbers">حلاقينا</a></li>
+                    <li><a href="#mobile">حلاق متنقل</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>KING_BARBER - صالون الحلاقة الرجالي</h1>
+            <p>مكانك المثالي لأحدث تسريحات الشعر الرجالي، تعلم فن الحلاقة، واستشارات من أفضل الحلاقين الحرفيين. نحن نقدم أيضًا خدمة الحلاق المتنقل لتجربة حلاقة فاخرة في منزلك.</p>
+            <a href="#gallery" class="btn">اكتشف تسريحاتنا</a>
+        </div>
+    </section>
+
+    <!-- معرض تسريحات الشعر -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2>أحدث تسريحات الشعر الشبابية</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-img">
+                        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="تسريحة شعر قصيرة">
+                    </div>
+                    <div class="gallery-info">
+                        <h3>القصيرة المموجة</h3>
+                        <p>تسريحة عصرية تناسب الشباب، تعطي مظهرًا جذابًا وأنيقًا مع تموجات طبيعية.</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-img">
+                        <img src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="تسريحة الشعر الطويل">
+                    </div>
+                    <div class="gallery-info">
+                        <h3>الشعر الطويل المنسدل</h3>
+                        <p>تسريحة طويلة مناسبة للشباب الذين يفضلون الشعر الطويل مع إطلالة عصرية.</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-img">
+                        <img src="https://images.unsplash.com/photo-1596703923338-48f1c07e4f2e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="تسريحة تحت الصفر">
+                    </div>
+                    <div class="gallery-info">
+                        <h3>تحت الصفر مع خطوط</h3>
+                        <p>تسريحة جريئة مع قص تحت الصفر وتصميم خطوط مبدع، مناسبة للمظهر القوي.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المقالات -->
+    <section class="articles" id="articles">
+        <div class="container">
+            <h2>مقالات عن العناية بالشعر</h2>
+            <div class="articles-grid">
+                <div class="article-card">
+                    <div class="article-img">
+                        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="العناية بالشعر">
+                    </div>
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 15 يونيو 2023</span>
+                            <span><i class="far fa-clock"></i> 5 دقائق قراءة</span>
+                        </div>
+                        <h3>كيف تعتني بشعرك في الصيف</h3>
+                        <p>نصائح مهمة للحفاظ على صحة شعرك وجماله خلال فصل الصيف الحار، وكيفية تجنب تلف الشعر بسبب الشمس والملح والكلور.</p>
+                        <a href="#" class="btn">اقرأ المزيد</a>
+                    </div>
+                </div>
+                
+                <div class="article-card">
+                    <div class="article-img">
+                        <img src="https://images.unsplash.com/photo-1562169179-090b5d3d8f7f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="منتجات الشعر">
+                    </div>
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 10 يونيو 2023</span>
+                            <span><i class="far fa-clock"></i> 7 دقائق قراءة</span>
+                        </div>
+                        <h3>أفضل المنتجات للشعر الرجالي</h3>
+                        <p>دليل شامل لأفضل منتجات العناية بالشعر الرجالي من شامبو، بلسم، جل، وشمع، وكيفية اختيار المنتج المناسب لنوع شعرك.</p>
+                        <a href="#" class="btn">اقرأ المزيد</a>
+                    </div>
+                </div>
+                
+                <div class="article-card">
+                    <div class="article-img">
+                        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="تسريحات موسمية">
+                    </div>
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 5 يونيو 2023</span>
+                            <span><i class="far fa-clock"></i> 4 دقائق قراءة</span>
+                        </div>
+                        <h3>أحدث صيحات تسريحات الشعر 2023</h3>
+                        <p>تعرف على أحدث صيحات تسريحات الشعر الرجالي لهذا العام، وكيفية اختيار التسريحة المناسبة لشكل وجهك وشخصيتك.</p>
+                        <a href="#" class="btn">اقرأ المزيد</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم تعليم الحلاقة -->
+    <section class="education" id="education">
+        <div class="container">
+            <h2>تعلم فن الحلاقة للشباب</h2>
+            
+            <div class="education-content">
+                <div class="education-img">
+                    <img src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="تعلم الحلاقة">
+                </div>
+                <div class="education-text">
+                    <h3>احترف فن الحلاقة مع أفضل المدربين</h3>
+                    <p>نقدم دورات تدريبية متخصصة للشباب الذين يرغبون في تعلم فن الحلاقة من الصفر إلى الاحتراف. مع مدربين ذوي خبرة تزيد عن 10 سنوات في مجال الحلاقة.</p>
+                    <p>تشمل الدورات: أساسيات الحلاقة، استخدام أدوات الحلاقة، تصميم خطوط وتصاميم على الشعر، تقنيات التصفيف، والعناية بالبشرة واللحية.</p>
+                    <a href="#" class="btn">سجل في الدورة الآن</a>
+                </div>
+            </div>
+            
+            <div class="education-cards">
+                <div class="edu-card">
+                    <div class="edu-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3>دورة أساسيات الحلاقة</h3>
+                    <p>تعلم أساسيات الحلاقة الصحيحة واستخدام أدوات الحلاقة بأنواعها المختلفة.</p>
+                </div>
+                
+                <div class="edu-card">
+                    <div class="edu-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>دورة التصميم والإبداع</h3>
+                    <p>إتقان فن تصميم الخطوط والزخارف على الشعر والتسريحات الإبداعية.</p>
+                </div>
+                
+                <div class="edu-card">
+                    <div class="edu-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>دورة العناية باللحية</h3>
+                    <p>تعلم تقنيات العناية باللحية وتشكيلها وتصفيفها باستخدام أفضل المنتجات.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الحلاقين -->
+    <section class="barbers" id="barbers">
+        <div class="container">
+            <h2>فريق الحلاقين الحرفيين</h2>
+            <div class="barbers-grid">
+                <div class="barber-card">
+                    <div class="barber-img">
+                        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="أحمد محمد">
+                    </div>
+                    <div class="barber-info">
+                        <h3>أحمد محمد</h3>
+                        <div class="barber-specialty">خبير تسريحات الشعر الطويل</div>
+                        <p>خبرة 12 عامًا في مجال الحلاقة، متخصص في التسريحات العصرية والطويلة.</p>
+                    </div>
+                </div>
+                
+                <div class="barber-card">
+                    <div class="barber-img">
+                        <img src="https://images.unsplash.com/photo-1562169179-090b5d3d8f7f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="خالد سعيد">
+                    </div>
+                    <div class="barber-info">
+                        <h3>خالد سعيد</h3>
+                        <div class="barber-specialty">محترف تصميم الخطوط</div>
+                        <p>متخصص في قصات تحت الصفر وتصميم الخطوط الإبداعية على الشعر.</p>
+                    </div>
+                </div>
+                
+                <div class="barber-card">
+                    <div class="barber-img">
+                        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="سامي علي">
+                    </div>
+                    <div class="barber-info">
+                        <h3>سامي علي</h3>
+                        <div class="barber-specialty">خبير العناية باللحية</div>
+                        <p>متخصص في تشكيل وتصفيف اللحية والعناية بالبشرة الرجالية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الحلاق المتنقل -->
+    <section class="mobile-barber" id="mobile">
+        <div class="container">
+            <h2>خدمة الحلاق المتنقل</h2>
+            <p>هل تفضل الحلاقة في منزلك أو مكتبك؟ نحن نقدم خدمة الحلاق المتنقل التي تجلب لك تجربة صالون الحلاقة الفاخرة أينما كنت.</p>
+            
+            <div class="mobile-features">
+                <div class="feature">
+                    <i class="fas fa-home"></i>
+                    <h3>في منزلك</h3>
+                    <p>نأتي إليك في منزلك في الوقت الذي يناسبك مع جميع الأدوات والمنتجات اللازمة.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>في مكتبك</h3>
+                    <p>خدمة حلاقة متميزة في مكتبك أو مكان عملك خلال استراحة العمل.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-gift"></i>
+                    <h3>هدايا و مناسبات</h3>
+                    <p>خدمة خاصة للحفلات والمناسبات والهدايا للرجال.</p>
+                </div>
+            </div>
+            
+            <a href="#" class="btn">احجز حلاق متنقل الآن</a>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>KING_BARBER</h3>
+                    <p>صالون الحلاقة الرجالي الأول في المنطقة، نقدم أحدث صيحات التسريحات، دورات تعليمية، وخدمة الحلاق المتنقل.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#gallery">تسريحات الشعر</a></li>
+                        <li><a href="#articles">المقالات</a></li>
+                        <li><a href="#education">تعلم الحلاقة</a></li>
+                        <li><a href="#barbers">حلاقينا</a></li>
+                        <li><a href="#mobile">حلاق متنقل</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>خدماتنا</h3>
+                    <ul>
+                        <li><a href="#">حلاقة الشعر</a></li>
+                        <li><a href="#">تصفيف اللحية</a></li>
+                        <li><a href="#">العناية بالبشرة</a></li>
+                        <li><a href="#">دورات تعليمية</a></li>
+                        <li><a href="#">خدمة منزلية</a></li>
+                        <li><a href="#">استشارات مجانية</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>اتصل بنا</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> شارع الملك فهد، الرياض</li>
+                        <li><i class="fas fa-phone"></i> +966 55 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@kingbarber.com</li>
+                        <li><i class="fas fa-clock"></i> السبت - الخميس: 9 ص - 11 م</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 KING_BARBER | تصميم وتطوير بكل فخر</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // كود JavaScript للتنقل المتحرك والقائمة المتنقلة
+        document.addEventListener('DOMContentLoaded', function() {
+            // تفعيل القائمة المتنقلة
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            menuToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+            
+            // إغلاق القائمة عند النقر على رابط
+            const navLinks = document.querySelectorAll('#navMenu a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navMenu.classList.remove('active');
+                });
+            });
+            
+            // تفعيل التمرير السلس للروابط
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // إضافة تأثير الظهور التدريجي للعناصر
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // تطبيق تأثير الظهور على العناصر
+            const fadeElements = document.querySelectorAll('.gallery-item, .article-card, .edu-card, .barber-card, .feature');
+            fadeElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
